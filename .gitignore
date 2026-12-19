@@ -1,0 +1,35 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Never commit user or incident data
+logs/
+evidence/
+incident-reports/
+private-data/
+*.log
+
+# Dependencies and build output
+node_modules/
+.next/
+dist/
+build/
+out/
+coverage/
+.venv/
+__pycache__/
+*.py[cod]
+
+# IDE and operating-system metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.vercel/
