@@ -17,7 +17,7 @@ Haven is an evolving cybersecurity initiative focused on protecting individuals,
 | Device risk assessment and hardening | Planned |
 | Security monitoring and protective controls | Planned |
 
-The live website is the project's public entry point. Future releases are intended to provide platform-specific installers and application downloads there. **Installable endpoint software is not available yet.** This repository is a work in progress and currently documents the product's direction; planned features are not claims of implemented protection.
+The live website is the project's public entry point. Future releases are intended to provide platform-specific installers and application downloads there. **Installable endpoint software is not available yet.** This repository is a work in progress and documents the product's direction alongside an isolated archival prototype; planned features are not claims of implemented protection.
 
 ## Product vision
 
@@ -33,6 +33,14 @@ The long-term target is Windows, macOS and Linux laptops, alongside Android and 
 - Clear findings and remediation rather than unsupported guarantees.
 - Transparent release status and responsible vulnerability reporting.
 - A human-first approach to online exploitation and abuse.
+
+## Engineering resources
+
+- [Proposed system architecture](docs/architecture.md)
+- [Initial threat model](docs/threat-model.md)
+- [Archived web v0.1 routing module and synthetic tests](prototypes/web-v0.1/) — extracted from the original local prototype, not the current deployed website or endpoint software.
+
+The archival module can be tested with `node prototypes/web-v0.1/test.js` from the repository root. It does not require dependencies or network access.
 
 ## Availability
 
