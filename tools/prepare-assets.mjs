@@ -6,6 +6,18 @@ const root = new URL("../", import.meta.url),
 const models = "88169441a5a6de8aa40939d709b3db1ab4270774",
   fonts = "ffebf8c1ee449e544955a7e813c54f9b73848eac";
 const resources = [
+  {
+    path: "fonts/Amiri-Regular.ttf",
+    url: "https://raw.githubusercontent.com/google/fonts/39d11bc313031c9f68e21a297ce5e4a15cc5365e/ofl/amiri/Amiri-Regular.ttf",
+  },
+  {
+    path: "fonts/Amiri-OFL.txt",
+    url: "https://raw.githubusercontent.com/google/fonts/39d11bc313031c9f68e21a297ce5e4a15cc5365e/ofl/amiri/OFL.txt",
+  },
+  {
+    path: "ocr/MODEL-LICENSE",
+    url: `https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/${models}/LICENSE`,
+  },
   ...["eng", "ara"].map((lang) => ({
     path: `ocr/${lang}.traineddata.gz`,
     url: `https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/${models}/${lang}.traineddata`,
@@ -44,7 +56,7 @@ for (const resource of resources) {
   if (!response.ok)
     throw new Error(`Asset unavailable: ${resource.path} (${response.status})`);
   let data = Buffer.from(await response.arrayBuffer());
-  if (resource.gzip) data = gzipSync(data);
+  // Authenticate immutable upstream bytes before platform/zlib-specific compression.
   const sha256 = createHash("sha256").update(data).digest("hex");
   const known = lock.assets.find((a) => a.path === resource.path);
   if (
@@ -54,7 +66,16 @@ for (const resource of resources) {
     throw new Error(`Asset integrity rejected: ${resource.path}`);
   if (refresh) {
     lock.assets = lock.assets.filter((a) => a.path !== resource.path);
-    lock.assets.push({ ...resource, sha256, size: data.length });
+    lock.assets.push({
+      ...resource,
+      sha256,
+      size: data.length,
+      hashScope: "upstream",
+    });
+  }
+  if (resource.gzip) {
+    data = gzipSync(data);
+    data[9] = 255;
   }
   const target = new URL(resource.path, pub);
   await mkdir(new URL("./", target), { recursive: true });

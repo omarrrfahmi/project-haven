@@ -47,16 +47,14 @@ export async function pdfReport(draft, lang = "en") {
   const needsArabicFont =
     arabic || /[\u0600-\u06ff]/.test(JSON.stringify(draft));
   if (needsArabicFont) {
-    const res = await fetch(
-      new URL("/fonts/NotoNaskhArabic-Regular.ttf", location.href),
-    );
+    const res = await fetch(new URL("/fonts/Amiri-Regular.ttf", location.href));
     if (!res.ok) throw new Error("Bundled Arabic report font is unavailable.");
     doc.addFileToVFS(
-      "NotoNaskhArabic-Regular.ttf",
+      "Amiri-Regular.ttf",
       base64(new Uint8Array(await res.arrayBuffer())),
     );
-    doc.addFont("NotoNaskhArabic-Regular.ttf", "NotoNaskhArabic", "normal");
-    doc.setFont("NotoNaskhArabic");
+    doc.addFont("Amiri-Regular.ttf", "Amiri", "normal");
+    doc.setFont("Amiri");
   }
   let y = 25;
   const line = (text, size = 11) => {
@@ -72,7 +70,9 @@ export async function pdfReport(draft, lang = "en") {
         y = 25;
       }
       const rtl = /[\u0600-\u06ff]/.test(chunk);
-      doc.setR2L(rtl);
+      // jsPDF's built-in bidi/Arabic processor handles visual ordering.
+      // Forcing R2L here reverses already-shaped Arabic and corrupts Latin hashes.
+      doc.setR2L(false);
       doc.text(chunk, arabic || rtl ? 190 : 20, y, {
         align: arabic || rtl ? "right" : "left",
       });
@@ -107,7 +107,7 @@ export async function pdfReport(draft, lang = "en") {
   line(arabic ? "سجل الأدلة المختارة" : "Selected evidence inventory", 14);
   for (const r of draft.evidence) {
     line(
-      `${r.title}\n${r.observedAt || ""}\n${r.notes}\n${r.verification}`,
+      `${r.title}\nRecord ID: ${r.id}\n${r.original ? "Original" : "Derived copy"}${r.originalId ? " — source: " + r.originalId : ""}\nObserved: ${r.observedAt || "Not supplied"}\nRecorded: ${r.recordedAt || "Not supplied"}\n${r.notes}\n${r.verification}`,
       10,
     );
     if (r.file) line(`${r.file.name}\nSHA-256: ${r.file.sha256}`, 9);

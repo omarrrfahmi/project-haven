@@ -53,7 +53,7 @@ for (const a of assetLock.assets) {
   assert.match(a.sha256, /^[a-f0-9]{64}$/);
   assert.match(
     a.url,
-    /^https:\/\/raw\.githubusercontent\.com\/(tesseract-ocr\/tessdata_fast|notofonts\/noto-fonts)\/[a-f0-9]{40}\//,
+    /^https:\/\/raw\.githubusercontent\.com\/(tesseract-ocr\/tessdata_fast|notofonts\/noto-fonts|google\/fonts)\/[a-f0-9]{40}\//,
   );
 }
 console.log(

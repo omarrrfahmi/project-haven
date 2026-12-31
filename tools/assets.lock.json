@@ -2,30 +2,55 @@
   "version": 1,
   "assets": [
     {
+      "path": "fonts/Amiri-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/39d11bc313031c9f68e21a297ce5e4a15cc5365e/ofl/amiri/Amiri-Regular.ttf",
+      "sha256": "ab391c4147d054c48976e98322ad0eefe1427aa0e0502a12a4c75d80a70cfcd7",
+      "size": 431116,
+      "hashScope": "upstream"
+    },
+    {
+      "path": "fonts/Amiri-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/39d11bc313031c9f68e21a297ce5e4a15cc5365e/ofl/amiri/OFL.txt",
+      "sha256": "72de68e5954f4fdd24702292ef5a32f003ca960ec9330dc86e5eefb5dffb9b22",
+      "size": 4389,
+      "hashScope": "upstream"
+    },
+    {
+      "path": "ocr/MODEL-LICENSE",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/88169441a5a6de8aa40939d709b3db1ab4270774/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size": 11358,
+      "hashScope": "upstream"
+    },
+    {
       "path": "ocr/eng.traineddata.gz",
       "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/88169441a5a6de8aa40939d709b3db1ab4270774/eng.traineddata",
       "gzip": true,
-      "sha256": "22d975baf864a9d30757dccd47020e08c433ba4b2324d1edbfc645df996a15be",
-      "size": 1975928
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "size": 4113088,
+      "hashScope": "upstream"
     },
     {
       "path": "ocr/ara.traineddata.gz",
       "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/88169441a5a6de8aa40939d709b3db1ab4270774/ara.traineddata",
       "gzip": true,
-      "sha256": "2a9d48a9ce1aad845139dcf6d4b86ba44d0d024cc2658bb8f485a09148c173b7",
-      "size": 721935
+      "sha256": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729",
+      "size": 1432056,
+      "hashScope": "upstream"
     },
     {
       "path": "fonts/NotoNaskhArabic-Regular.ttf",
       "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoNaskhArabic/NotoNaskhArabic-Regular.ttf",
       "sha256": "2f4b88e6ee50fa82c617e2d1d4ba18281cb1c6cd71c3af3ec64970c23995db4b",
-      "size": 178388
+      "size": 178388,
+      "hashScope": "upstream"
     },
     {
       "path": "fonts/LICENSE",
       "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/LICENSE",
       "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb",
-      "size": 4377
+      "size": 4377,
+      "hashScope": "upstream"
     }
   ]
 }
