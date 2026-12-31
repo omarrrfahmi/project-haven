@@ -20,3 +20,5 @@ All public installers remain unavailable. Source/configuration is not platform a
 Provisional configuration floors: Windows 10/11 x64 with WebView2, macOS 11+, Android API 26+, iOS 15+. These are not verified support commitments. Windows GNU compile checks do not replace MSVC installer acceptance. This Windows host cannot accept Mac/mobile runtime behavior. Those platforms require their own toolchains, devices and signing.
 
 Denied checks remain `failed`, absent adapters remain `unsupported`, and neither counts as secure. No overall secure verdict is computed. OS version/hotfix queries cannot establish current patch completeness. Native technical output may remain English pending qualified localization. No remediation changes settings.
+
+Mobile native save/export URI handling is not accepted yet and may be unsupported by the current local-path bridge; reports and portable backups require platform-specific export testing/adapters before mobile release.

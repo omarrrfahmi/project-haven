@@ -37,9 +37,24 @@ jobs:
         with:
           toolchain: "1.101.0"
           components: rustfmt, clippy
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts
+      - run: npm run assets
+      - run: npm run build
       - run: cargo fmt --all --check
       - run: cargo test -p haven-native --locked
       - run: cargo clippy -p haven-native --locked -- -D warnings
+      - run: cargo build -p haven-shield --locked
+      - run: python tools/cargo-sbom.py > haven-cargo-sbom.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: UNRELEASED-windows-development-and-sbom
+          path: |
+            target/debug/haven-shield.exe
+            haven-cargo-sbom.json
+          retention-days: 7
       - run: cargo install cargo-audit --version 0.23.0 --locked
       - run: cargo audit --deny warnings
   secrets:
