@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-device-seal"
+description = "Enables the device_seal command without any pre-configured scope."
+commands.allow = ["device_seal"]
+
+[[permission]]
+identifier = "deny-device-seal"
+description = "Denies the device_seal command without any pre-configured scope."
+commands.deny = ["device_seal"]

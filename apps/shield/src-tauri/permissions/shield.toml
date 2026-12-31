@@ -1,0 +1,4 @@
+[[permission]]
+identifier = "shield-local"
+description = "Read-only posture checks, native key wrapping, fixed private encrypted storage and deliberate user-selected exports. No arbitrary commands or filesystem access."
+commands.allow = ["platform_status","assess_device","device_seal","device_unseal","vault_load","vault_save","vault_delete","export_file","open_resource"]

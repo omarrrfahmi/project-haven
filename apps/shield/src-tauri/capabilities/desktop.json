@@ -1,0 +1,1 @@
+{"identifier":"shield-desktop","description":"Signed desktop updates require a configured release trust key","windows":["main"],"platforms":["windows","macOS","linux"],"permissions":["updater:default","process:allow-restart"]}

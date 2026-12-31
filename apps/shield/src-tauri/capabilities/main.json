@@ -1,0 +1,1 @@
+{"identifier":"shield-main","description":"Bundled main-window local operations only","windows":["main"],"permissions":["core:default","shield-local"]}
