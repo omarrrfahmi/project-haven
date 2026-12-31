@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="HAVEN offers free, private tools for finding calm, emotional support, and a safer response to blackmail. Every life matters.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com; worker-src 'none'">
+  <meta name="theme-color" content="#050505">
+  <title>HAVEN — Every life matters.</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="night.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <button class="wordmark" data-go="home" aria-label="HAVEN home"><span class="brand-star" aria-hidden="true">✳</span> HAVEN<span class="wordmark-dot">.</span></button>
+    <nav aria-label="Main navigation"><a class="nav-link" href="/download.html">Haven Shield</a><button class="nav-link" data-go="resources">Find support</button><button class="nav-link" data-go="about">Our purpose</button><button class="nav-link" data-go="quiet">Read quietly</button><button class="nav-link" data-go="critical">Critical response</button></nav>
+    <div class="header-actions"><button class="help-button" data-go="urgent"><span aria-hidden="true">♡</span> Immediate help</button><button class="exit-button" id="exit" title="Leave for a neutral website. This does not erase your browser history.">Quick exit <span aria-hidden="true">↗</span></button></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer class="footer"><div><button class="footer-brand" data-go="home">HAVEN.</button><span>Every life matters.</span></div><div class="footer-links"><button data-go="privacy">Your privacy</button><button id="motion" aria-pressed="false">Movement on</button><button id="clear">Clear my session</button></div><p>Free to use. No account needed. <button data-go="about">Early-stage informational project</button></p></footer>
+  <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+  <dialog id="confirm"><form method="dialog"><h2>Clear this session?</h2><p>Your answers and notes will be removed from this tab. Files you downloaded and browser history will remain.</p><div class="button-row"><button value="cancel" class="button secondary">Keep my session</button><button value="clear" class="button">Clear everything</button></div></form></dialog>
+  <noscript><section class="noscript"><h1>You deserve support.</h1><p>Interactive tools need JavaScript. If you may act on thoughts of self-harm, have taken an overdose, or face immediate violence, contact local emergency services or go to the nearest emergency department. Ask a trusted person to stay with you if possible.</p><a href="https://findahelpline.com/" rel="noreferrer">Find a crisis helpline in your country</a></section></noscript>
+</body>
+</html>

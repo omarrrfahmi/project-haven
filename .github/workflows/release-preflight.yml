@@ -1,0 +1,27 @@
+name: Signed release preflight
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Reviewed numeric release version
+        required: true
+permissions:
+  contents: read
+jobs:
+  preflight:
+    environment: official-release
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Fail closed until real release credentials and testing are ready
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          HAVEN_UPDATER_PUBLIC_KEY: ${{ vars.HAVEN_UPDATER_PUBLIC_KEY }}
+          HAVEN_RULE_PUBLIC_KEY: ${{ vars.HAVEN_RULE_PUBLIC_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: node tools/release-preflight.mjs
+      # This workflow intentionally has no publication step. Platform code signing,
+      # notarization, device acceptance and provenance must be reviewed before enabling one.

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "path": "ocr/eng.traineddata.gz",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/88169441a5a6de8aa40939d709b3db1ab4270774/eng.traineddata",
+      "gzip": true,
+      "sha256": "22d975baf864a9d30757dccd47020e08c433ba4b2324d1edbfc645df996a15be",
+      "size": 1975928
+    },
+    {
+      "path": "ocr/ara.traineddata.gz",
+      "url": "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/88169441a5a6de8aa40939d709b3db1ab4270774/ara.traineddata",
+      "gzip": true,
+      "sha256": "2a9d48a9ce1aad845139dcf6d4b86ba44d0d024cc2658bb8f485a09148c173b7",
+      "size": 721935
+    },
+    {
+      "path": "fonts/NotoNaskhArabic-Regular.ttf",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/hinted/ttf/NotoNaskhArabic/NotoNaskhArabic-Regular.ttf",
+      "sha256": "2f4b88e6ee50fa82c617e2d1d4ba18281cb1c6cd71c3af3ec64970c23995db4b",
+      "size": 178388
+    },
+    {
+      "path": "fonts/LICENSE",
+      "url": "https://raw.githubusercontent.com/notofonts/noto-fonts/ffebf8c1ee449e544955a7e813c54f9b73848eac/LICENSE",
+      "sha256": "0dab92d0544f7b233403f14b84a663bdbfa746982eda629e7f4f9ffe1b036feb",
+      "size": 4377
+    }
+  ]
+}

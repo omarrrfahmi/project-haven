@@ -1,7 +1,44 @@
 {
- "$schema":"https://schema.tauri.app/config/2","productName":"Haven Shield","version":"0.2.0","identifier":"org.haven.shield",
- "build":{"beforeDevCommand":"npm run dev","devUrl":"http://127.0.0.1:1420","beforeBuildCommand":"npm run build","frontendDist":"../dist"},
- "app":{"windows":[{"label":"main","title":"Haven Shield","width":1220,"height":820,"minWidth":360,"minHeight":620}],"security":{"capabilities":["shield-main","shield-desktop"],"csp":"default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://api.github.com https://github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'","freezePrototype":true}},
- "bundle":{"active":true,"targets":["nsis","msi","dmg","app","deb","appimage"],"shortDescription":"Local-first personal digital safety","category":"Utility","android":{"minSdkVersion":26},"iOS":{"minimumSystemVersion":"15.0"}},
- "plugins":{"updater":{"pubkey":"","endpoints":[],"windows":{"installMode":"passive"}}}
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Haven Shield",
+  "version": "0.2.0",
+  "identifier": "org.haven.shield",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Haven Shield",
+        "width": 1220,
+        "height": 820,
+        "minWidth": 360,
+        "minHeight": 620
+      }
+    ],
+    "security": {
+      "capabilities": ["shield-main", "shield-desktop"],
+      "csp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://api.github.com https://github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'",
+      "freezePrototype": true
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi", "dmg", "app", "deb", "appimage"],
+    "shortDescription": "Local-first personal digital safety",
+    "category": "Utility",
+    "android": { "minSdkVersion": 26 },
+    "iOS": { "minimumSystemVersion": "15.0" }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "",
+      "endpoints": [],
+      "windows": { "installMode": "passive" }
+    }
+  }
 }

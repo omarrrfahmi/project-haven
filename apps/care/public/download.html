@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Official Haven Shield distribution hub. Platform availability, release requirements and verification guidance."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Download Haven Shield — HAVEN</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="download.css" />
+    <script type="module" src="download.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="/" class="brand"
+        ><img src="haven.svg" alt="" />HAVEN<span>EVERY LIFE MATTERS</span></a
+      >
+      <nav>
+        <a href="/">Haven Care</a
+        ><a href="https://github.com/omarrrfahmi/project-haven" rel="noreferrer"
+          >Source code</a
+        ><button id="language">العربية</button>
+      </nav>
+    </header>
+    <main id="main">
+      <p class="eyebrow">THE HAVEN ECOSYSTEM</p>
+      <h1 id="title">Your digital safety.<br />In your hands.</h1>
+      <p class="lead" id="intro">
+        Haven Shield is a separate, local-first application for understanding
+        digital threats, organizing evidence and finding a safer next step.
+      </p>
+      <p class="notice" id="availability">
+        In development. No tested, signed public installers are available yet.
+        Never install a file claiming to be an official HAVEN release from an
+        unverified source.
+      </p>
+      <p id="recommendation"></p>
+      <section
+        class="platforms"
+        id="platforms"
+        aria-label="Platform availability"
+      ></section>
+      <section class="details">
+        <article>
+          <h2 id="verify-title">Know what you are installing.</h2>
+          <p id="verify-copy">
+            Official releases will include a version, release notes, platform
+            signature and SHA-256 checksum. Compare checksums with the published
+            release, and check the publisher before opening an installer. A
+            checksum alone does not prove who published a file.
+          </p>
+          <a
+            href="https://github.com/omarrrfahmi/project-haven/releases"
+            rel="noreferrer"
+            id="release-link"
+            >Official GitHub Releases</a
+          >
+        </article>
+        <article>
+          <h2 id="install-title">A careful first release.</h2>
+          <p id="install-copy">
+            Installation instructions, verified download links and
+            troubleshooting will appear here for each tested release. Windows
+            needs WebView2. macOS builds need signing and notarization. Android
+            uses an authorized installation flow. iOS uses TestFlight or the App
+            Store.
+          </p>
+        </article>
+      </section>
+      <section class="ecosystem">
+        <div>
+          <span>01 / CARE</span>
+          <h2 id="care-title">Support for this moment.</h2>
+          <p id="care-copy">
+            Read quietly, find grounding guidance and access independent
+            support. Haven Care remains available without an account.
+          </p>
+          <a href="/" id="care-link">Open Haven Care</a>
+        </div>
+        <div>
+          <span>02 / SHIELD</span>
+          <h2 id="shield-title">Protection, with perspective.</h2>
+          <p id="shield-copy">
+            Local indicators and practical response plans. Findings are not
+            proof, and an unflagged message or file is not guaranteed safe.
+          </p>
+        </div>
+        <div>
+          <span>03 / SENTINEL</span>
+          <h2 id="sentinel-title">A considered next chapter.</h2>
+          <p id="sentinel-copy">
+            Advanced endpoint capabilities are future work. HAVEN is not a
+            complete antivirus replacement.
+          </p>
+        </div>
+      </section>
+      <p class="footnote" id="cost">
+        Development uses free, open-source tools. Production signing,
+        notarization and store distribution may require paid developer
+        memberships or certificates. No payment or account is required to use
+        Haven Care.
+      </p>
+    </main>
+    <footer>
+      <a href="/">HAVEN — Every Life Matters.</a
+      ><a
+        href="https://github.com/omarrrfahmi/project-haven/blob/main/SECURITY.md"
+        rel="noreferrer"
+        >Security policy</a
+      >
+    </footer>
+  </body>
+</html>

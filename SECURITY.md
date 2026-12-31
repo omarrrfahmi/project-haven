@@ -21,6 +21,10 @@ A useful report contains a concise description, affected component and version, 
 
 ## Release security
 
-Future installable releases should include provenance, cryptographic integrity verification, appropriate signing, security-focused review and clear update and uninstall guidance.
+The Shield development MVP includes restricted native commands, authenticated local encryption, pinned dependencies/assets and release gates. It has not completed independent review or platform acceptance; no official installers are published. See [release readiness](docs/release-readiness.md), [vault limitations](docs/vault.md), [threat model](docs/threat-model.md) and [validation record](docs/validation.md).
+
+Official releases require real platform signing, verified update trust, complete SBOMs/build provenance, reviewed migrations/recovery and acceptance tests. Never bypass security checks to publish a candidate. Protect main/release workflows and the official-release environment; enable repository secret scanning and dependency alerts. Configuration files do not prove these hosted policies are enabled.
+
+If a credential is exposed, revoke/rotate it at its provider, audit access and affected artifacts, and then remove it from source/history using a coordinated process. Removing only the newest copy is insufficient. Never paste secret values into issues or logs.
 
 The web portal provides a digital-safety entry point; it is not a replacement for emergency services, qualified professional support, or established endpoint security products.

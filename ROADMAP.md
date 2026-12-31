@@ -1,44 +1,17 @@
-# Haven — Development roadmap
+# Roadmap
 
-This roadmap describes intended work, not an assurance that features are already implemented. Milestones will be revised after technical feasibility, privacy and security reviews.
+- [x] Audit repository/live Care source; preserve Care and archived prototype.
+- [x] Establish separate Tauri 2/shared-core foundation and EN/AR design/navigation.
+- [x] Implement local indicators, response, encrypted vault, deliberate reports and narrow read-only adapters.
+- [x] Add bounded offline OCR/PDF source and optional restricted forensic adapters.
+- [x] Add honest download hub, candidate build configurations and fail-closed release gates.
+- [ ] Complete independent crypto, input-parser and OS-permission review.
+- [ ] Validate Mac, Android and iOS runtime/device behavior and native key storage.
+- [ ] Implement/test Android Keystore and optional native biometric authentication.
+- [ ] Implement operational signed automatic updates, persistent rollback floor and recovery/migrations.
+- [ ] Validate real YARA/Volatility integrations and expand reviewed detection coverage.
+- [ ] Complete accessibility/Arabic professional review, false-positive evaluation and performance testing.
+- [ ] Sign/notarize tested official installers; generate full SBOM/provenance; approve release.
+- [ ] Publish verified platform downloads only after acceptance.
 
-## Phase 0 — Public web portal
-
-- [x] Launch the official project website.
-- [ ] Confirm the deployed web source and publish the reviewed source.
-- [ ] Establish release notes, reporting channels and project documentation.
-
-## Phase 1 — Desktop security foundation
-
-- [ ] Design a local-first device posture assessment.
-- [ ] Prototype read-only checks for supported operating-system versions, update status and relevant security settings.
-- [ ] Present actionable, explainable remediation suggestions.
-- [ ] Test against isolated, authorized lab devices.
-- [ ] Publish platform-specific requirements and a verified development build.
-
-## Phase 2 — Threat awareness
-
-- [ ] Explore privacy-preserving phishing and malicious URL warnings.
-- [ ] Evaluate suspicious application indicators and explain limitations.
-- [ ] Develop user-controlled security notifications, with false-positive safeguards.
-- [ ] Document threat-model coverage and exclusions.
-
-## Phase 3 — Mobile applications
-
-- [ ] Assess Android security APIs and permission requirements.
-- [ ] Assess iOS sandbox, platform APIs and distribution restrictions.
-- [ ] Design opt-in, platform-appropriate checks and practical guidance.
-- [ ] Validate accessibility, privacy and battery impact.
-
-Mobile applications will not promise desktop-equivalent system access or unsupported monitoring.
-
-## Phase 4 — Release readiness
-
-- [ ] Independent security review and threat-model reassessment.
-- [ ] Signed build artifacts, verified download integrity and versioned release notes.
-- [ ] Clear onboarding, uninstall and recovery instructions.
-- [ ] Publish installers on the official website when release criteria are met.
-
-## Release criteria
-
-Each released capability must have documented scope, appropriate permissions, reproducible testing, handling of failure modes, privacy safeguards, and clear user-facing limitations.
+Sentinel and automatic cross-app monitoring remain future scope. No milestone authorizes bypassing OS policies, surveillance, credential extraction or exploit execution.

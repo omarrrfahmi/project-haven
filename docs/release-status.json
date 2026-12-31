@@ -1,0 +1,17 @@
+{
+  "schema":1,
+  "version":"0.2.0-dev",
+  "controls":{
+    "independentCryptoReview":false,
+    "windowsInstallerAcceptance":false,
+    "macOSIntelAndAppleSiliconAcceptance":false,
+    "androidDeviceAndKeystoreAcceptance":false,
+    "iOSDeviceAcceptance":false,
+    "platformCodeSigningAndNotarization":false,
+    "signedUpdaterAndRollbackRecoveryTest":false,
+    "signedRulesOperationalKeyCustody":false,
+    "accessibilityAndArabicReview":false,
+    "resourceDirectoryReverification":false,
+    "sbomAndBuildProvenance":false
+  }
+}
