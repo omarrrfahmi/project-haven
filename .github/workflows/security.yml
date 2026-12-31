@@ -46,6 +46,8 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo test -p haven-native --locked
       - run: cargo clippy -p haven-native --locked -- -D warnings
+      - run: cargo install cargo-audit --version 0.23.0 --locked
+      - run: cargo audit --deny warnings
       - run: cargo build -p haven-shield --locked
       - run: python tools/cargo-sbom.py > haven-cargo-sbom.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -55,8 +57,6 @@ jobs:
             target/debug/haven-shield.exe
             haven-cargo-sbom.json
           retention-days: 7
-      - run: cargo install cargo-audit --version 0.23.0 --locked
-      - run: cargo audit --deny warnings
   secrets:
     runs-on: ubuntu-24.04
     steps:

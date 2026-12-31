@@ -63,7 +63,7 @@ fn unseal_key(key: &[u8], value: &str) -> Result<Zeroizing<Vec<u8>>, String> {
         .map_err(|_| "Native key protection could not be verified".into())
 }
 
-#[cfg(any(windows, target_os = "macos", target_os = "ios", target_os = "linux"))]
+#[cfg(any(windows, target_os = "macos", target_os = "ios"))]
 fn installation_key(create: bool) -> Result<Zeroizing<Vec<u8>>, String> {
     let entry = keyring::Entry::new("org.haven.shield", "installation-wrapping-key-v1")
         .map_err(|_| "Native secure store unavailable")?;
@@ -80,7 +80,7 @@ fn installation_key(create: bool) -> Result<Zeroizing<Vec<u8>>, String> {
         _ => Err("The installation key is unavailable; no plaintext fallback is used".into()),
     }
 }
-#[cfg(not(any(windows, target_os = "macos", target_os = "ios", target_os = "linux")))]
+#[cfg(not(any(windows, target_os = "macos", target_os = "ios")))]
 fn installation_key(_create: bool) -> Result<Zeroizing<Vec<u8>>, String> {
     Err("Native secure-store adapter is not implemented on this platform".into())
 }
@@ -92,12 +92,7 @@ pub fn device_unseal(value: &str) -> Result<String, String> {
     String::from_utf8(plain.to_vec()).map_err(|_| "Invalid protected key".into())
 }
 pub fn native_binding_supported() -> bool {
-    cfg!(any(
-        windows,
-        target_os = "macos",
-        target_os = "ios",
-        target_os = "linux"
-    ))
+    cfg!(any(windows, target_os = "macos", target_os = "ios"))
 }
 
 #[derive(Deserialize)]

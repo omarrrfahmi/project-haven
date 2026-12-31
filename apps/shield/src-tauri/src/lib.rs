@@ -2,10 +2,9 @@ use base64::{engine::general_purpose::STANDARD, Engine};
 use std::{fs, io::Write};
 use tauri::Manager;
 use tauri_plugin_dialog::DialogExt;
-use tauri_plugin_opener::OpenerExt;
 
 #[tauri::command]
-fn open_resource(app: tauri::AppHandle, value: String) -> Result<(), String> {
+fn open_resource(value: String) -> Result<(), String> {
     let url = url::Url::parse(&value).map_err(|_| "Invalid resource URL")?;
     let hosts = [
         "haven-every-life-matters.vercel.app",
@@ -36,8 +35,7 @@ fn open_resource(app: tauri::AppHandle, value: String) -> Result<(), String> {
     {
         return Err("Only reviewed HTTPS help resources can be opened".into());
     }
-    app.opener()
-        .open_url(url.as_str(), None::<&str>)
+    webbrowser::open(url.as_str())
         .map_err(|_| "Could not open the official resource in your browser".into())
 }
 
@@ -173,9 +171,7 @@ async fn export_file(
 }
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    let builder = tauri::Builder::default()
-        .plugin(tauri_plugin_dialog::init())
-        .plugin(tauri_plugin_opener::init());
+    let builder = tauri::Builder::default().plugin(tauri_plugin_dialog::init());
     #[cfg(desktop)]
     let builder = builder
         .plugin(tauri_plugin_updater::Builder::new().build())

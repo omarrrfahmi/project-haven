@@ -7,7 +7,7 @@ All public installers remain unavailable. Source/configuration is not platform a
 | Shared EN/AR UI, local analysis, response, reports | Implemented source | Same | Same | Same | Same |
 | PDF/OCR | Implemented; native QA pending | QA pending | Device QA pending | Device QA pending | QA pending |
 | Portable encrypted vault | Implemented core | Same | Same | Same | Same |
-| Installation key wrapping | Credential Manager | Keychain adapter | **Not implemented** | Keychain adapter, device QA pending | Secret Service adapter |
+| Installation key wrapping | Credential Manager | Keychain adapter | **Not implemented** | Keychain adapter, device QA pending | Deferred; portable only |
 | Biometrics / short PIN | Not implemented | Not implemented | Not implemented | Not implemented | Not implemented |
 | Read-only observations | Build/hotfix, BitLocker, firewall, Defender, narrow screensaver policy | Version, FileVault, firewall, Gatekeeper | Unsupported | Unsupported | Unsupported |
 | Permission/root/jailbreak/network checks | Unsupported | Unsupported | Unsupported | Unsupported | Unsupported |

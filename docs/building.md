@@ -33,3 +33,5 @@ The asset script downloads models/fonts from immutable official commits and veri
 Troubleshooting: browser native checks being unavailable is expected; denied native queries remain unknown without elevation; asset hash mismatch must stop the build; encrypted pending saves require the preservation-first recovery in `vault.md`; moved native-bound vaults require an exported portable backup; GNU compile success does not replace Windows MSVC installer tests.
 
 Care deploys separately. Root `vercel.json` serves only `apps/care/public` with restrictive CSP, anti-framing and no-referrer headers. There is no evidence upload endpoint/backend. Do not copy the native app into the Care public directory.
+
+Asset hashes authenticate raw upstream files before optional gzip compression, avoiding platform/zlib differences. Arabic report exports use the bundled OFL-licensed Amiri font for Latin and Arabic coverage; the interface retains Noto Naskh Arabic.
