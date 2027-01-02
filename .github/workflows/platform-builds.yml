@@ -32,7 +32,7 @@ jobs:
       - run: npm run assets
       - run: npm test
       - run: npm run tauri -- build --target ${{ matrix.target }} --bundles ${{ matrix.bundle }}
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: UNRELEASED-${{ matrix.target }}
           path: target/${{ matrix.target }}/release/bundle/
@@ -59,7 +59,7 @@ jobs:
       - run: npm run assets
       - run: npm run tauri -- android init --ci
       - run: npm run tauri -- android build --debug --apk --aab
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: UNRELEASED-android-debug
           path: apps/shield/src-tauri/gen/android/app/build/outputs/
@@ -81,7 +81,7 @@ jobs:
       - run: npm run tauri -- ios init --ci
       - name: Simulator candidate only; no signing or App Store upload
         run: npm run tauri -- ios build --debug --target aarch64-sim --ci
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: UNRELEASED-ios-simulator
           path: apps/shield/src-tauri/gen/apple/build/
