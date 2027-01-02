@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost https://api.github.com https://github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Haven Shield — Your digital safety, in your hands</title>
+    <link rel="icon" href="/haven.svg" type="image/svg+xml" />
+    <script type="module" src="/src/main.mjs"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content / تخطي إلى المحتوى</a>
+    <div id="app"></div>
+    <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-copy"></p>
+        <div class="actions">
+          <button value="cancel" id="confirm-cancel"></button
+          ><button value="confirm" class="primary" id="confirm-yes"></button>
+        </div>
+      </form>
+    </dialog>
+    <noscript
+      >Haven Shield requires JavaScript for local tools. If you may harm
+      yourself or face immediate danger, contact local emergency services or go
+      to an emergency department.</noscript
+    >
+  </body>
+</html>

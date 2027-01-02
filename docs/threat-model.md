@@ -1,38 +1,22 @@
-# Initial threat model
+# Threat model — Shield development MVP
 
-**Scope:** Proposed personal device-security applications and the existing public web entry point. This is a working design document, not evidence that controls are implemented or verified.
+Assets: evidence confidentiality/integrity, user autonomy, installation keys, honest findings, authentic releases and immediate Care access. Assume an authorized user and trusted OS. Inputs, imports, URLs, forensic JSON and network responses remain untrusted.
 
-## Assets to protect
-
-- User privacy and device integrity.
-- Credentials, account sessions and recovery methods.
-- Sensitive records and guidance inputs.
-- Authenticity of future application installers and updates.
-- Accuracy and availability of safety information.
-
-## Representative threats
-
-| Threat | Proposed defensive approach | Status |
+| Threat | Implemented control | Remaining risk / requirement |
 | --- | --- | --- |
-| Phishing and malicious links | Explainable warnings and safe navigation guidance | Planned |
-| Account compromise | Guidance on recovery, session review and strong authentication | Planned |
-| Unsafe device configuration | Local posture checks and user-approved remediation guidance | Planned |
-| Suspicious applications | Platform-supported indicators with uncertainty and false-positive controls | Planned |
-| Malicious or altered installers | Signed distribution and integrity verification | Planned |
-| Abuse of security tooling | Explicit consent, narrow privileges, transparent user controls | Design principle |
-| Unintended disclosure of sensitive inputs | Minimize collection and favor local processing | Design principle |
+| Disk disclosure | AES-GCM, strong passphrase, optional OS wrapping, ciphertext storage | Independent review; browser has no OS binding |
+| Vault tampering | Authenticated encryption, bounded native strict envelope | Semantic/migration/failure tests need expansion |
+| Guessing | PBKDF2 600,000; 12-character minimum; local backoff | Offline guessing and resettable counters remain possible |
+| Unlocked exposure | Idle/background lock; DOM removal | JS strings/paging/crash dumps/malware cannot be erased reliably |
+| Malicious files | Selection/attestation; size/page/pixel/time limits; workers; no execution | Fuzzing and resource isolation pending |
+| XSS/native abuse | Escaping/textContent, CSP, declared ACL, no remote capabilities/generic commands | Bundle signing and patched WebView required |
+| URL deception/SSRF | Text parsing only; no DNS/fetch/expansion | Incomplete heuristics and false positives |
+| False guilt/reassurance | Explainable indicators, confidence, no-proof/no-guarantee labels | Bilingual corpus accuracy review pending |
+| Crisis misrouting | Immediate-danger yes/uncertain override; Care always accessible | No clinical diagnosis, rescue or dispatch |
+| Save corruption | New encrypted pending file, sync, atomic replacement | Recovery/migration UI and acceptance pending |
+| Malicious update | Unconfigured installer trust fails closed; signed literal rules/expiry/version checks | Operational keys, persistent version floor and install recovery pending |
+| Forensic misuse | Explicit authorization; offline plugin allowlist; bounded output/time | Run optional tools in resource-limited VM with readonly input mounts |
+| Supply-chain compromise | Pinned locks/actions/assets, audit CI, CODEOWNERS, token-history checks | Admin must verify hosted scanning, branch/environment policy and provenance |
+| Coercive collection | Non-explicit attestation; no imagery solicitation; deliberate exports | Tool cannot establish legal authority or consent |
 
-## Trust assumptions
-
-The user owns or is authorized to manage the device. Operating-system APIs and trusted update mechanisms establish platform constraints; Haven must not circumvent them. Third-party content and URLs are untrusted. Device-security findings must never imply guaranteed protection or certainty.
-
-## Non-goals
-
-- Unauthorized investigation or surveillance of other people.
-- Credential interception, stealth execution, persistence or bypass of OS controls.
-- Automated emergency response or clinical assessments.
-- Claims of preventing every exploit or proving a device is free of compromise.
-
-## Validation priorities
-
-Use synthetic scenarios, reproducible check inputs and isolated authorized lab systems. Test false positives, least privilege, removal and failure handling before enabling any protective control. Revisit the threat model whenever a new permission, telemetry path or external service is introduced.
+No claim of complete antivirus coverage, tamper impossibility, guaranteed recovery or protection against privileged OS compromise. No covert monitoring, remote administration, hidden access, OS bypass or settings changes. Revisit this model before adding privileges, parsers, update channels or telemetry.

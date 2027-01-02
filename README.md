@@ -1,53 +1,57 @@
 # HAVEN — Every Life Matters
 
-**Personal cybersecurity and digital safety platform** · **Active development**
+Privacy-first digital safety. [Haven Care](https://haven-every-life-matters.vercel.app/) · [Security policy](SECURITY.md) · [Release readiness](docs/release-readiness.md)
 
-[Official website](https://haven-every-life-matters.vercel.app/) · [Development roadmap](ROADMAP.md) · [Security policy](SECURITY.md)
+**Haven Shield 0.2.0 is a development MVP, not an official signed release.** Care is the separate public website. Sentinel remains future endpoint work. No public installers exist yet; do not use this preview as the sole safeguard for sensitive evidence.
 
-Haven is an evolving cybersecurity initiative focused on protecting individuals, devices and digital identities from exploitation, online abuse and common cyber threats. It began as a digital-safety and anti-blackmail support initiative and is expanding toward privacy-first, cross-platform personal security.
+## Implemented source
 
-## Project status
+- EN/AR and RTL, desktop sidebar/mobile navigation, light/dark themes and reduced motion.
+- Local message indicators, URL parsing without contacting destinations, file headers/hashes, bounded PDF text extraction and bundled OCR.
+- Four-level incident questionnaire, immediate Care access and protective checklist.
+- AES-256-GCM evidence vault, passphrase wrapping, optional native OS key wrapping, idle/background locking, encrypted backup/import, original hashes and derived-copy relationships.
+- Editable JSON/PDF reports with selected evidence metadata and deliberate exports; no automatic submissions.
+- Read-only Windows/macOS adapters, manual integrity comparison, limited offline CVE example and separate optional YARA/Volatility adapters.
+- Optional release notices, signed-rule verification, narrow Tauri ACL, pinned locks/assets/actions, platform candidate workflows and fail-closed release preflight.
 
-| Component | Status |
+Findings are indicators, not proof or guarantees. Automatic monitoring, biometric/PIN unlock, Android Keystore, complete antivirus coverage and an operational signed automatic updater are **not implemented**. See the [platform matrix](docs/platforms.md).
+
+## Run locally
+
+Node 24, pinned Rust and [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) are required.
+
+```sh
+npm ci --ignore-scripts
+npm run assets
+npm test
+npm run check
+npm run build
+npm run dev
+```
+
+The browser preview has no native device checks or OS key binding. Run the native desktop app with `npm run tauri -- dev`. [Build instructions](docs/building.md) explain platform toolchains and unreleased candidates.
+
+```sh
+cargo test -p haven-native --locked
+cargo clippy -p haven-native --locked -- -D warnings
+npm run test:archive
+```
+
+The asset script verifies pinned public OCR models/fonts and bundles them locally; there is no runtime OCR cloud API.
+
+| Path | Responsibility |
 | --- | --- |
-| Official web portal | Live |
-| Digital safety and incident-response guidance | Web platform |
-| Desktop security application | Planned |
-| Mobile security application | Planned |
-| Device risk assessment and hardening | Planned |
-| Security monitoring and protective controls | Planned |
+| `apps/care/public` | Preserved Care website and distribution hub |
+| `apps/shield` | Separate Tauri 2 app and browser preview |
+| `packages/core` | Local analysis, response, vault and verification |
+| `packages/design` | Shared visual tokens |
+| `crates/shield-native` | Standard crypto integrations and fixed native checks |
+| `tools/forensics.py`, `rules` | Explicit offline desktop analysis |
+| `.github/workflows` | Security checks, candidates and release preflight |
+| `prototypes/web-v0.1` | Preserved archival module |
 
-The live website is the project's public entry point. Future releases are intended to provide platform-specific installers and application downloads there. **Installable endpoint software is not available yet.** This repository is a work in progress and documents the product's direction alongside an isolated archival prototype; planned features are not claims of implemented protection.
+Read the [architecture](docs/architecture.md), [threat model](docs/threat-model.md), [vault/recovery design](docs/vault.md), [update design](docs/updates.md), [audit](docs/audit.md) and [validation](docs/validation.md).
 
-## Product vision
+No mandatory accounts, paid APIs, ads, evidence uploads or cloud evidence storage. Optional release checks reveal normal network metadata to GitHub. User-opened support links leave the app. Encryption cannot protect an unlocked compromised device against malware, screenshots, privileged memory access or coercion.
 
-Haven aims to make defensive security accessible to everyday users through practical device-security checks, phishing awareness, actionable remediation guidance and clear incident-response workflows.
-
-The long-term target is Windows, macOS and Linux laptops, alongside Android and iOS mobile devices. Capabilities will depend on operating-system permissions, platform policies, security testing and release readiness.
-
-## Engineering principles
-
-- Privacy by design and data minimization.
-- Explicit consent, least privilege and safe defaults.
-- Defensive only: no unauthorized access, covert monitoring or invasive surveillance.
-- Clear findings and remediation rather than unsupported guarantees.
-- Transparent release status and responsible vulnerability reporting.
-- A human-first approach to online exploitation and abuse.
-
-## Engineering resources
-
-- [Proposed system architecture](docs/architecture.md)
-- [Initial threat model](docs/threat-model.md)
-- [Archived web v0.1 routing module and synthetic tests](prototypes/web-v0.1/) — extracted from the original local prototype, not the current deployed website or endpoint software.
-
-The archival module can be tested with `node prototypes/web-v0.1/test.js` from the repository root. It does not require dependencies or network access.
-
-## Availability
-
-Visit the [official Haven website](https://haven-every-life-matters.vercel.app/) for the current web experience. Installation instructions, signed releases and system requirements will be added when the corresponding applications are ready. No endpoint protection or detection guarantees are made at this stage.
-
-See the [roadmap](ROADMAP.md) for the planned product milestones and the [security policy](SECURITY.md) for reporting guidance.
-
----
-
-**Project Haven** · Every Life Matters
+Development uses free/open-source tools. Production certificates, Apple memberships/notarization and store distribution can incur fees. Signing secrets belong in protected secure stores or GitHub environment secrets, never source or binaries. Public release stays blocked until signing, platform acceptance and independent review are complete.

@@ -1,41 +1,27 @@
-# Proposed architecture
+# Shield architecture — development MVP
 
-**Status:** Design proposal; components below are planned unless explicitly identified as live.
-
-## System overview
-
-The public web portal is Haven's live entry point for digital safety. Future applications are intended to offer local device-security assessments and guidance subject to operating-system restrictions.
+Care is a static public website. Shield is a separate Tauri 2 application sharing bounded local JavaScript modules and design tokens. Sentinel is future work. The archived prototype is preserved.
 
 ```mermaid
 flowchart TD
-    User[Device owner] --> Portal[Live web portal]
-    User --> Client[Planned desktop or mobile client]
-    Client --> Consent[Consent and permission manager]
-    Consent --> Assess[Local security posture assessment]
-    Assess --> Findings[Explainable risk findings]
-    Findings --> Advice[Remediation guidance]
-    Client -. optional, opt-in .-> Updates[Verified update channel]
+    User[Authorized user] --> Care[Static Care and distribution hub]
+    User --> UI[Shield EN / AR interface]
+    UI --> Core[Local bounded analysis and response]
+    UI --> Vault[AES-GCM evidence vault]
+    Vault --> Native[Narrow Tauri command ACL]
+    Native --> Keys[OS secure key store where supported]
+    Native --> Disk[Fixed ciphertext-only file]
+    Native --> Checks[Fixed read-only OS queries]
+    UI --> Export[Explicit export and save dialog]
+    UI -. optional notices only .-> GitHub[Official GitHub Releases]
 ```
 
-## Planned components
+No production shell/filesystem plugin capability is granted to the webview. Custom commands are declared in build.rs and allowlisted for the bundled main window; remote pages get no capability. Native queries use fixed programs/arguments, bounded output and timeouts. User inputs never become shell commands. Unsupported/denied checks remain unknown.
 
-| Component | Responsibility |
-| --- | --- |
-| Web portal | Product information, digital-safety guidance and future release distribution |
-| Client UI | Accessible risk summaries, user choices and remediation guidance |
-| Platform adapter | Supported OS-specific, read-only posture checks |
-| Assessment engine | Explainable rules, normalized results and confidence/limitations |
-| Consent manager | Explicit opt-in, minimum permissions, clear revocation |
-| Update channel | Signed, versioned releases and integrity verification |
+Voluntary text/files stay local. URLs are never fetched or expanded. Attachments retain original bytes plus hashes; derived records reference originals. Reports contain selected metadata and never automatically attach originals or submit anything. Analysis/drafts remain in memory; only preferences and unlock counters are unencrypted metadata.
 
-## Data and trust boundaries
+PDF parsing uses a bundled worker with evaluation disabled. OCR models/fonts are local; byte/page/pixel/time limits reduce hostile-input exposure. Stronger parser isolation, fuzzing and native memory quotas still require review.
 
-Prefer local processing. Export only data the user explicitly chooses to share, with redaction where necessary. Avoid collecting sensitive communications, credentials, private files or identifying telemetry by default. Document retention, deletion and any network transmission before introducing external services.
+The separate Python adapter is manual/offline, never a production shell bridge. It permits reviewed YARA test rules and a small Volatility process/module allowlist. No Metasploit dependency, payload generation, memory acquisition or credential plugin is included.
 
-## Platform constraints
-
-Android and iOS have distinct sandboxing and permission models. Windows, macOS and Linux also require platform-specific implementations. A shared interface may be useful, but security capabilities must reflect the actual API access and limitations on each system.
-
-## Next engineering step
-
-Build and validate one low-risk, read-only desktop posture-check prototype on an authorized test device before expanding to detection, monitoring or automated remediation.
+Shared tokens originate in packages/design/tokens.css and are copied to Care. The app includes labels/focus/RTL/reduced motion; raw OS output and some technical findings remain English. Mobile reuses core/UI, with native assessments unsupported and Android installation-bound key storage pending. Candidate workflows initialize generated platform projects from the pinned CLI; execution/device acceptance is required before claiming support.

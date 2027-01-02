@@ -1,0 +1,25 @@
+{
+  "name": "project-haven",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/shield"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @haven/shield",
+    "build": "npm run build -w @haven/shield",
+    "test": "node --test packages/core/test/*.test.mjs apps/care/tests/*.test.js",
+    "test:archive": "node prototypes/web-v0.1/test.js",
+    "check": "node tools/check-boundaries.mjs",
+    "tauri": "npm run tauri -w @haven/shield --",
+    "assets": "node tools/prepare-assets.mjs",
+    "sbom": "npm sbom --sbom-format cyclonedx"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

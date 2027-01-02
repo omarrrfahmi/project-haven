@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-assess-device"
+description = "Enables the assess_device command without any pre-configured scope."
+commands.allow = ["assess_device"]
+
+[[permission]]
+identifier = "deny-assess-device"
+description = "Denies the assess_device command without any pre-configured scope."
+commands.deny = ["assess_device"]

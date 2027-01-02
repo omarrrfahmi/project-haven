@@ -33,3 +33,11 @@ __pycache__/
 .DS_Store
 Thumbs.db
 .vercel/
+target/
+apps/shield/public/ocr/
+apps/shield/public/fonts/
+apps/shield/src-tauri/gen/
+*.hvn
+*.pending
+*.sig
+artifacts/
