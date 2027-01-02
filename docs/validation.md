@@ -1,5 +1,9 @@
 # Validation record
 
+Remote acceptance on merged main `e09bd7f5d68b5797c94e85f2b361449eaf8baf80`: [Security checks 53246237892](https://github.com/omarrrfahmi/project-haven/actions/runs/53246237892) passed all shared, native and secret jobs. This confirms the final Rust dependency audit passed without exclusions, plus 38 shared tests, 5 native tests, native Clippy, npm audit, SBOM generation and Windows MSVC compilation. Earlier audit failures described below are superseded by this verified run; independent security review and application release acceptance remain incomplete.
+
+The static Care website and Shield hub were tested on a protected Vercel preview, staged production and the existing public production URL before/after promotion. Browser checks passed crisis navigation without assessment, quiet reading without automatic video connections, country resources, truthful platform availability, English/Arabic RTL hub at 1440/390/320px, mobile Care, hosted asset hashes, security headers, sensitive-path 404 responses and no console/runtime errors. The follow-up download entry was also verified on its protected preview with a 44px mobile target. These checks do not establish full WCAG conformance or clinical resource revalidation.
+
 Executed locally on Windows using synthetic/authorized development data:
 
 - 38 Node tests passed: preserved Care behavior plus Shield indicators, Arabic normalization, all 16,384 questionnaire combinations, header/size/dimension bounds, integrity, encrypted roundtrip/tamper/wrong-passphrase/native-binding behavior, unlock backoff and signed-rule expiry/tamper/rollback rejection.
